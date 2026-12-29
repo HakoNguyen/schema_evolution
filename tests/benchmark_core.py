@@ -1,17 +1,15 @@
 import time
 import tracemalloc
-import os
 import sys
 from pathlib import Path
-from dataclasses import asdict
 
 project_root = Path(__file__).resolve().parent.parent
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
-from src.schema_evolution.core import compare_schemas, SchemaRegistry, _merge_schema
-from src.schema_evolution.engines.base import TableSchema, ColumnSchema, ForeignKeySchema, ChangeSeverity, ChangeType
-from app.payload_extractor import extract_schema_from_data_dict, infer_datatype
+from src.schema_evolution.core import compare_schemas
+from src.schema_evolution.engines.base import TableSchema, ColumnSchema
+from app.payload_extractor import extract_schema_from_data_dict
 
 def generate_mock_table(name: str, num_cols: int) -> TableSchema:
     cols = []
@@ -58,7 +56,7 @@ def run_benchmark():
     avg_diff_us = (total_diff_time / num_iterations) * 1_000_000
     ops_per_sec = num_iterations / total_diff_time
 
-    print(f"\n1. SCHEMA DIFF ENGINE PERFORMANCE (`compare_schemas`):")
+    print("\n1. SCHEMA DIFF ENGINE PERFORMANCE (`compare_schemas`):")
     print(f"   - Total Executions    : {num_iterations:,} table diffs")
     print(f"   - Total Elapsed Time  : {total_diff_time:.4f} seconds")
     print(f"   - Average Latency     : {avg_diff_us:.2f} µs (microseconds) per table comparison")
@@ -81,14 +79,14 @@ def run_benchmark():
     num_payloads = 50000
     t0 = time.perf_counter()
     for _ in range(num_payloads):
-        extracted_schema = extract_schema_from_data_dict("users", sample_payload)
+        extract_schema_from_data_dict("users", sample_payload)
     t1 = time.perf_counter()
 
     total_payload_time = t1 - t0
     avg_payload_us = (total_payload_time / num_payloads) * 1_000_000
     payload_ops_sec = num_payloads / total_payload_time
 
-    print(f"\n2. CDC PAYLOAD EXTRACTOR & TYPE INFERENCE PERFORMANCE (`PayloadExtractor`):")
+    print("\n2. CDC PAYLOAD EXTRACTOR & TYPE INFERENCE PERFORMANCE (`PayloadExtractor`):")
     print(f"   - Total Messages      : {num_payloads:,} JSON CDC events processed")
     print(f"   - Total Elapsed Time  : {total_payload_time:.4f} seconds")
     print(f"   - Average Latency     : {avg_payload_us:.2f} µs per JSON message")
@@ -98,7 +96,7 @@ def run_benchmark():
     current_mem, peak_mem = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
-    print(f"\n3. RESOURCE CONSUMPTION (PYTHON ENGINE STANDALONE FOOTPRINT):")
+    print("\n3. RESOURCE CONSUMPTION (PYTHON ENGINE STANDALONE FOOTPRINT):")
     print(f"   - Base Memory Allocated: {start_mem / (1024 * 1024):.2f} MB")
     print(f"   - Peak RAM Consumption : {peak_mem / (1024 * 1024):.2f} MB")
     print(f"   - Engine Footprint     : ULTRA-LIGHTWEIGHT (~{peak_mem / (1024 * 1024):.2f} MB RAM)")

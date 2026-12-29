@@ -6,6 +6,7 @@
 
 ![Schema Evolution Architecture](docs/images/architecture_banner.png)
 
+[![CI](https://github.com/HakoNguyen/schema_evolution/actions/workflows/ci.yml/badge.svg)](https://github.com/HakoNguyen/schema_evolution/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-green.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/UI-React%20%2B%20Vite-blue.svg)](https://react.dev/)
@@ -272,13 +273,15 @@ Số đo lặp lại nhiều lần (p50, p95) do `python -m demo.bench` tạo ra
 
 ## 10. Kiểm thử
 
-Các test không cần hạ tầng. Mỗi file test chạy trực tiếp bằng Python (repo không dùng pytest):
+Các test không cần hạ tầng (không cần Kafka hay database): chúng dùng engine giả và registry tạm. Chạy bằng pytest:
 
-```powershell
-Get-ChildItem tests\test_*.py | ForEach-Object { python $_.FullName }
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest            # 60 test, vài giây
 ```
 
-`tests/test_payload_pipeline.py` là test tích hợp cũ: nó cần một pipeline tên `mongo_to_clickhouse` (không còn trong repo) và một MongoDB ở cổng 27017, nên hiện đang lỗi.
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) chạy lint, test, `docker compose config` và build frontend ở mỗi lần push và pull request. Các kịch bản end-to-end cần cả hệ thống nằm trong [`demo/`](demo/) (mục 6).
 
 ---
 

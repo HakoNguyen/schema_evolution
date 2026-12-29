@@ -1,0 +1,10 @@
+target-version = "py311"
+extend-exclude = ["frontend", "data"]
+
+[lint.per-file-ignores]
+# Test và script chạy trực tiếp: thêm thư mục gốc vào sys.path trước khi import
+"tests/*" = ["E402", "E731"]
+"demo/*" = ["E741"]
+"api/main.py" = ["E731"]
+# Chỉ chạy được trên Windows (ctypes.wintypes)
+"tests/measure_ram.py" = ["E402", "F401"]

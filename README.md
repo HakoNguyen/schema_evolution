@@ -6,6 +6,7 @@
 
 ![Schema Evolution Architecture](docs/images/architecture_banner.png)
 
+[![CI](https://github.com/HakoNguyen/schema_evolution/actions/workflows/ci.yml/badge.svg)](https://github.com/HakoNguyen/schema_evolution/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-green.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/UI-React%20%2B%20Vite-blue.svg)](https://react.dev/)
@@ -272,13 +273,15 @@ Repeated measurements (p50, p95) produced by `python -m demo.bench` are stored i
 
 ## 10. Tests
 
-The tests need no infrastructure. Each test file runs directly with Python (the repository does not use pytest):
+The tests need no infrastructure (no Kafka, no database): they use fake engines and a temporary registry. Run them with pytest:
 
-```powershell
-Get-ChildItem tests\test_*.py | ForEach-Object { python $_.FullName }
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest            # 60 tests, a few seconds
 ```
 
-`tests/test_payload_pipeline.py` is an old integration test: it expects a pipeline named `mongo_to_clickhouse` (no longer in the repository) and a MongoDB on port 27017, so it currently fails.
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs lint, the tests, `docker compose config` and the frontend build on every push and pull request. The end-to-end scenarios that need the full stack live in [`demo/`](demo/) (section 6).
 
 ---
 
