@@ -34,18 +34,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.post("/api/tables/{registry_key}/edit")
-def edit_schema(registry_key: str, payload: dict):
-    config = load_config()
-    registry = get_registry(config)
-    
-    columns_data = payload.get("columns", [])
-    if not columns_data:
-        raise HTTPException(status_code=400, detail="Missing columns data")
-        
-    from api.schema_editor import apply_web_edit
-    return apply_web_edit(registry_key, columns_data, registry)
-
 _manager = None  # PipelineManager của engine chạy cùng API
 
 

@@ -14,7 +14,6 @@ Ví dụ:
 
 import getpass
 import sys
-import json
 from pathlib import Path
 
 # Add project root to sys.path
@@ -23,9 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.schema_evolution.core import SchemaRegistry, approve_change_and_sync
 from src.schema_evolution.notification import TelegramNotifier
 try:
-    from app.scheduler import load_config, build_pairs, ENGINE_REGISTRY
+    from app.scheduler import load_config, build_pairs
 except ModuleNotFoundError:
-    from scheduler import load_config, build_pairs, ENGINE_REGISTRY
+    from scheduler import load_config, build_pairs
 
 
 def _extract_pair_name(registry_key: str) -> str | None:
@@ -151,7 +150,7 @@ def main():
 
         if result["status"] == "approved":
             notifier.notify_change_reviewed(table_name, approved=True, pair_name=pair_name, by=f"{getpass.getuser()} (CLI)")
-            print(f"  [NOTIFY] Da gui thong bao Phe duyyet thanh cong len Telegram!")
+            print("  [NOTIFY] Da gui thong bao Phe duyyet thanh cong len Telegram!")
 
     elif action == "reject":
         if not registry.is_frozen(registry_key):
@@ -162,7 +161,7 @@ def main():
         print(f"\n[CLI] Tu choi thay doi '{registry_key}': {'Thanh cong' if ok else 'That bai'}")
         if ok:
             notifier.notify_change_reviewed(table_name, approved=False, pair_name=pair_name, by=f"{getpass.getuser()} (CLI)")
-            print(f"  [NOTIFY] Da giu nguyen Baseline cu & gui thong bao Tu choi len Telegram!")
+            print("  [NOTIFY] Da giu nguyen Baseline cu & gui thong bao Tu choi len Telegram!")
 
     else:
         print(f"Lenh '{action}' khong hop le! Ho tro: list, view, approve, reject")

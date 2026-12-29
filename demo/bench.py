@@ -11,7 +11,7 @@ import argparse
 import json
 import math
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 
 import clickhouse_connect
 import psycopg2

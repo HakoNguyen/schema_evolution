@@ -3,10 +3,8 @@ from datetime import datetime
 from src.schema_evolution.engines.base import (
     BaseEngine, 
     ColumnSchema,
-    ForeignKeySchema,
     TableSchema,
-    SchemaChange, 
-    ChangeType,
+    SchemaChange,
 )
 
 import pymongo

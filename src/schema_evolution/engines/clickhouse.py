@@ -3,7 +3,6 @@ import re
 from src.schema_evolution.engines.base import (
     BaseEngine, 
     ColumnSchema, 
-    ForeignKeySchema, 
     TableSchema, 
     SchemaChange, 
     ChangeType,
